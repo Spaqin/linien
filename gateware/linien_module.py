@@ -198,17 +198,7 @@ class LinienModule(Module, AutoCSR):
         soc.add_interconnect_slave(self.scopegen.scope_sys)
         soc.add_interconnect_slave(self.scopegen.asg_sys)
 
-        self.state_names, self.signal_names = cross_connect(
-            soc.gpio_n,
-            [
-                ("fast_a", self.fast_a),
-                ("fast_b", self.fast_b),
-                ("slow_chain", self.slow_chain),
-                ("scopegen", self.scopegen),
-                ("logic", self.logic),
-                ("robust", self.logic.autolock.robust),
-            ],
-        )
+        self.state_names, self.signal_names = [], []
 
         csr_map = {
             "fast_a": 0,
@@ -365,7 +355,6 @@ class LinienModule(Module, AutoCSR):
 
         self.comb += [
             self.logic.autolock.robust.at_start.eq(self.logic.sweep.sweep.trigger),
-            self.scopegen.gpio_trigger.eq(soc.gpio_p.i[0]),
             self.scopegen.sweep_trigger.eq(self.logic.sweep.sweep.trigger),
             self.scopegen.automatically_rearm.eq(
                 self.logic.autolock.request_lock.storage

@@ -54,16 +54,8 @@ class LinienFastServo(BaseSoC):
         self.submodules.dna = DNA(version=2)
 
         self.submodules.analog = FastServoAnalog(self.adc, self.dac)
-        gpios = platform.request("gpio")
-        self.submodules.gpio_n = Gpio(gpios.n)
-        # self.csr_devices.append("gpio_n")
-        self.submodules.gpio_p = Gpio(gpios.p)
-        # self.csr_devices.append("gpio_p")
-        self.csr_map.update({
-            "dna": 28,
-            "gpio_n": 30,
-            "gpio_p": 31,
-        })
+        # gpios taken by Pounder
+        self.csr_map.update({ "dna": 28 })
 
         # ---------------------------------------------
         # 
