@@ -34,6 +34,28 @@ class ModulationAndSweepPanel(QtWidgets.QWidget):
     spectroscopy_channel_2_page: QtWidgets.QWidget
     spectroscopyBPanelDisabled: QtWidgets.QLabel
 
+    pounder_in_tabs: QtWidgets.QTabWidget
+    pounder_out_tabs: QtWidgets.QTabWidget
+    inch0_freq: CustomDoubleSpinBoxNoSign
+    inch0_phoff: CustomDoubleSpinBoxNoSign
+    inch0_ampl: CustomDoubleSpinBoxNoSign
+    inch0_att: CustomDoubleSpinBoxNoSign
+
+    inch1_freq: CustomDoubleSpinBoxNoSign
+    inch1_phoff: CustomDoubleSpinBoxNoSign
+    inch1_ampl: CustomDoubleSpinBoxNoSign
+    inch1_att: CustomDoubleSpinBoxNoSign
+
+    ouch0_freq: CustomDoubleSpinBoxNoSign
+    ouch0_phoff: CustomDoubleSpinBoxNoSign
+    ouch0_ampl: CustomDoubleSpinBoxNoSign
+    ouch0_att: CustomDoubleSpinBoxNoSign
+
+    ouch1_freq: CustomDoubleSpinBoxNoSign
+    ouch1_phoff: CustomDoubleSpinBoxNoSign
+    ouch1_ampl: CustomDoubleSpinBoxNoSign
+    ouch1_att: CustomDoubleSpinBoxNoSign
+
     def __init__(self, *args, **kwargs):
         super(ModulationAndSweepPanel, self).__init__(*args, **kwargs)
         uic.loadUi(UI_PATH / "modulation_sweep_panel.ui", self)
@@ -52,6 +74,10 @@ class ModulationAndSweepPanel(QtWidgets.QWidget):
 
         self.spectroscopyTabs.setCurrentIndex(0)
 
+        self.pounder_in_tabs.enabled(False)
+        self.pounder_out_tabs.enabled(False)
+
+
     def on_connection_established(self):
         self.parameters = self.app.parameters
         self.control = self.app.control
@@ -68,6 +94,7 @@ class ModulationAndSweepPanel(QtWidgets.QWidget):
         )
         param2ui(self.parameters.sweep_speed, self.sweepSpeedComboBox)
 
+        self.parameters.pounder_detected.add_callback(self.pounder_detected)
         self.parameters.dual_channel.add_callback(self.dual_channel_changed)
 
         def pid_only_mode_changed(pid_only_mode_enabled):
@@ -113,3 +140,62 @@ class ModulationAndSweepPanel(QtWidgets.QWidget):
     def dual_channel_changed(self, value):
         self.spectroscopyBPanel.setEnabled(value)
         self.spectroscopyBPanelDisabled.setVisible(not value)
+
+    def pounder_changed_value(self, is_in, ch_number, type, value):
+        # todo: implement setting the registers
+        pass
+
+    def pounder_detected(self):
+        self.pounder_in_tabs.setEnabled(True)
+        self.pounder_out_tabs.setEnabled(True)
+
+        self.inch0_freq.valueChanged.connect(
+            lambda val: self.pounder_changed_value(True, 0, "freq", val)
+        )
+        self.inch0_phoff.valueChanged.connect(
+            lambda val: self.pounder_changed_value(True, 0, "phoff", val)
+        )
+        self.inch0_ampl.valueChanged.connect(
+            lambda val: self.pounder_changed_value(True, 0, "ampl", val)
+        )
+        self.inch0_att.valueChanged.connect(
+            lambda val: self.pounder_changed_value(True, 0, "att", val)
+        )
+        self.inch1_freq.valueChanged.connect(
+            lambda val: self.pounder_changed_value(True, 1, "freq", val)
+        )
+        self.inch1_phoff.valueChanged.connect(
+            lambda val: self.pounder_changed_value(True, 1, "phoff", val)
+        )
+        self.inch1_ampl.valueChanged.connect(
+            lambda val: self.pounder_changed_value(True, 1, "ampl", val)
+        )
+        self.inch1_att.valueChanged.connect(
+            lambda val: self.pounder_changed_value(True, 1, "att", val)
+        )
+        self.ouch0_freq.valueChanged.connect(
+            lambda val: self.pounder_changed_value(False, 0, "freq", val)
+        )
+        self.ouch0_phoff.valueChanged.connect(
+            lambda val: self.pounder_changed_value(False, 0, "phoff", val)
+        )
+        self.ouch0_ampl.valueChanged.connect(
+            lambda val: self.pounder_changed_value(False, 0, "ampl", val)
+        )
+        self.ouch0_att.valueChanged.connect(
+            lambda val: self.pounder_changed_value(False, 0, "att", val)
+        )
+        self.ouch1_freq.valueChanged.connect(
+            lambda val: self.pounder_changed_value(False, 1, "freq", val)
+        )
+        self.ouch1_phoff.valueChanged.connect(
+            lambda val: self.pounder_changed_value(False, 1, "phoff", val)
+        )
+        self.ouch1_ampl.valueChanged.connect(
+            lambda val: self.pounder_changed_value(False, 1, "ampl", val)
+        )
+        self.ouch1_att.valueChanged.connect(
+            lambda val: self.pounder_changed_value(False, 1, "att", val)
+        )
+
+        return 0
