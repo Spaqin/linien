@@ -44,6 +44,7 @@ from linien_server.influxdb import InfluxDBLogger
 from linien_server.noise_analysis import PIDOptimization, PSDAcquisition
 from linien_server.optimization.optimization import OptimizeSpectroscopy
 from linien_server.parameters import Parameters, restore_parameters, save_parameters
+from linien_server.pounder import PounderControl
 from linien_server.registers import Registers
 from rpyc.utils.server import ThreadedServer
 
@@ -145,7 +146,7 @@ class BaseService(rpyc.Service):
         return not self.influxdb_logger.stop_event.is_set()
 
 
-class RedPitayaControlService(BaseService):
+class RedPitayaControlService(BaseService, PounderControl):
     """Control server that runs on the RP that provides high-level methods."""
 
     def __init__(self, host=None):

@@ -7,7 +7,10 @@ from pyfastservo.pounder import pounder
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.DEBUG)
 
-class PounderService(Service):
+class PounderControl:
+    # Extra exposed controls for Pounder, to be extended by the Linien server
+    # control (e.g. RedPitayaControlService)
+
     def __init__(self):
         # query on startup
         self.pounder_present = pounder.is_pounder_present()
