@@ -94,7 +94,10 @@ class ModulationAndSweepPanel(QtWidgets.QWidget):
         )
         param2ui(self.parameters.sweep_speed, self.sweepSpeedComboBox)
 
-        self.parameters.pounder_detected.add_callback(self.pounder_detected)
+        pounder_present = self.control.exposed_pounder_present()
+        if pounder_present:
+            self.pounder_detected()
+
         self.parameters.dual_channel.add_callback(self.dual_channel_changed)
 
         def pid_only_mode_changed(pid_only_mode_enabled):
