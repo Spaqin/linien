@@ -22,13 +22,28 @@ class PounderControl:
     def exposed_pounder_present(self) -> bool:
         return self.pounder_present
 
-    def exposed_pounder_set_channel(self, direction, channel, freq, phoff, ampl, att) -> None:
+    def _get_pounder_channel(self, direction, channel):
         if direction == "in":
-            self.pounder.in_channels[channel].set_channel(freq, phoff, ampl, att)
+            return self.pounder.in_channels[channel]
         elif direction == "out":
-            self.pounder.out_channels[channel].set_channel(freq, phoff, ampl, att)
+            return self.pounder.out_channels[channel]
         else:
             raise ValueError("'direction' can only be 'in' or 'out'")
 
+    def exposed_pounder_set_channel(self, direction, channel, freq, phoff, ampl, att) -> None:
+        self._get_pounder_channel(direction, channel).set_channel(freq, phoff, ampl, att)
+
     def exposed_pounder_change_clk(self, ext, freq, mult) -> None:
         self.pounder.reconfigure_dds_clk(ext, freq, mult)
+
+    def exposed_pounder_update_freq(self, direction, channel, freq) -> None:
+        self._get_pounder_channel(direction, channel).set_frequency(freq)
+
+    def exposed_pounder_update_ampl(self, direction, channel, ampl) -> None:
+        self._get_pounder_channel(direction, channel).set_amplitude(ampl)
+    
+    def exposed_pounder_update_phoff(self, direction, channel, phoff) -> None:
+        self._get_pounder_channel(direction, channel).set_phase_offset(phoff)
+
+    def exposed_pounder_update_att(self, direction, channel, att) -> None:
+        self._get_pounder_channel(direction, channel).set_attenuation(att)

@@ -144,61 +144,57 @@ class ModulationAndSweepPanel(QtWidgets.QWidget):
         self.spectroscopyBPanel.setEnabled(value)
         self.spectroscopyBPanelDisabled.setVisible(not value)
 
-    def pounder_changed_value(self, is_in, ch_number, type, value):
-        # todo: implement setting the registers
-        pass
-
     def pounder_detected(self):
         self.pounder_in_tabs.setEnabled(True)
         self.pounder_out_tabs.setEnabled(True)
 
         self.inch0_freq.valueChanged.connect(
-            lambda val: self.pounder_changed_value(True, 0, "freq", val)
+            lambda val: self.control.exposed_pounder_update_freq("in", 0, val)
         )
         self.inch0_phoff.valueChanged.connect(
-            lambda val: self.pounder_changed_value(True, 0, "phoff", val)
+            lambda val: self.control.exposed_pounder_update_phoff("in", 0, val)
         )
         self.inch0_ampl.valueChanged.connect(
-            lambda val: self.pounder_changed_value(True, 0, "ampl", val)
+            lambda val: self.control.exposed_pounder_update_ampl("in", 0, val)
         )
         self.inch0_att.valueChanged.connect(
-            lambda val: self.pounder_changed_value(True, 0, "att", val)
+            lambda val: self.control.exposed_pounder_update_att("in", 0, val)
         )
         self.inch1_freq.valueChanged.connect(
-            lambda val: self.pounder_changed_value(True, 1, "freq", val)
+            lambda val: self.control.exposed_pounder_update_freq("in", 1, val)
         )
         self.inch1_phoff.valueChanged.connect(
-            lambda val: self.pounder_changed_value(True, 1, "phoff", val)
+            lambda val: self.control.exposed_pounder_update_phoff("in", 1, val)
         )
         self.inch1_ampl.valueChanged.connect(
-            lambda val: self.pounder_changed_value(True, 1, "ampl", val)
+            lambda val: self.control.exposed_pounder_update_ampl("in", 1, val)
         )
         self.inch1_att.valueChanged.connect(
-            lambda val: self.pounder_changed_value(True, 1, "att", val)
+            lambda val: self.control.exposed_pounder_update_att("in", 1, val)
         )
         self.ouch0_freq.valueChanged.connect(
-            lambda val: self.pounder_changed_value(False, 0, "freq", val)
+            lambda val: self.control.exposed_pounder_update_freq("out", 0, val)
         )
         self.ouch0_phoff.valueChanged.connect(
-            lambda val: self.pounder_changed_value(False, 0, "phoff", val)
+            lambda val: self.control.exposed_pounder_update_phoff("out", 0, val)
         )
         self.ouch0_ampl.valueChanged.connect(
-            lambda val: self.pounder_changed_value(False, 0, "ampl", val)
+            lambda val: self.control.exposed_pounder_update_ampl("out", 0, val)
         )
         self.ouch0_att.valueChanged.connect(
-            lambda val: self.pounder_changed_value(False, 0, "att", val)
+            lambda val: self.control.exposed_pounder_update_att("out", 0, val)
         )
         self.ouch1_freq.valueChanged.connect(
-            lambda val: self.pounder_changed_value(False, 1, "freq", val)
+            lambda val: self.control.exposed_pounder_update_freq("out", 1, val)
         )
         self.ouch1_phoff.valueChanged.connect(
-            lambda val: self.pounder_changed_value(False, 1, "phoff", val)
+            lambda val: self.control.exposed_pounder_update_phoff("out", 1, val)
         )
         self.ouch1_ampl.valueChanged.connect(
-            lambda val: self.pounder_changed_value(False, 1, "ampl", val)
+            lambda val: self.control.exposed_pounder_update_ampl("out", 1, val)
         )
         self.ouch1_att.valueChanged.connect(
-            lambda val: self.pounder_changed_value(False, 1, "att", val)
+            lambda val: self.control.exposed_pounder_update_att("out", 1, val)
         )
 
         return 0
